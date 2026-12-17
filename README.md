@@ -98,18 +98,36 @@ Upstat is now running on http://localhost:3000
 
 Requirements:
 
-- Node.js 14 / 16 / 18 / 20.4
-- npm 9
-- Golang 1.21+
-- Postgres (Optional)
+- Node.js 22 (or another version supported by Next.js 15)
+- npm 10 (see the root packageManager field)
+- Go 1.21+
+- A C compiler for SQLite (CGO); PostgreSQL is optional.
+
+From the repository root, install the workspace dependencies:
 
 ```shell
-cp .sample.env .env
+npm ci
+cp apps/api/.sample.env apps/api/.env
 ```
 
+Edit the API environment file for your database and deployment. Start the API
+from its own directory (it loads its local .env file):
+
 ```shell
+cd apps/api
 air
-cd web && npm run dev
+```
+
+In another terminal, start the web app from the repository root:
+
+```shell
+npm run dev -w web
+```
+
+You can also start the full local stack from the repository root:
+
+```shell
+make dev
 ```
 
 ## Tech stack
